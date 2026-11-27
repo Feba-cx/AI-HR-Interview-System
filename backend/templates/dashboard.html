@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>AI HR Interview Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI HR Interview Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Candidates</h3>
+            <h2 id="candidates">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Interviews</h3>
+            <h2 id="interviews">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Average Score</h3>
+            <h2 id="score">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Violations</h3>
+            <h2 id="violations">0</h2>
+        </div>
+
+    </div>
+
+    <h2>Recent Candidates</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody id="candidateTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

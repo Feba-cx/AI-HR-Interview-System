@@ -1,0 +1,401 @@
+#:kivy 2.3.0
+
+<LoginScreen>
+
+    FloatLayout:
+
+        canvas.before:
+            Color:
+                rgba: 0.95,0.95,0.95,1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "AI HR Interview System"
+            font_size: 34
+            bold: True
+            pos_hint: {"center_x":0.5,"center_y":0.90}
+            color: 0,0,0,1
+
+        Label:
+            text: "Email"
+            pos_hint: {"center_x":0.3,"center_y":0.70}
+            color: 0,0,0,1
+
+        TextInput:
+            id: email
+            multiline: False
+            size_hint: 0.45,0.06
+            pos_hint: {"center_x":0.5,"center_y":0.65}
+
+        Label:
+            text: "Password"
+            pos_hint: {"center_x":0.3,"center_y":0.58}
+            color: 0,0,0,1
+
+        TextInput:
+            id: password
+            password: True
+            multiline: False
+            size_hint: 0.45,0.06
+            pos_hint: {"center_x":0.5,"center_y":0.53}
+
+        Button:
+            text: "Login"
+            size_hint: 0.25,0.08
+            pos_hint: {"center_x":0.5,"center_y":0.40}
+            on_release:
+                root.login()
+
+
+<DashboardScreen>
+
+    FloatLayout:
+
+        canvas.before:
+            Color:
+                rgba: 1,1,1,1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "Dashboard"
+            font_size: 32
+            bold: True
+            color: 0,0,0,1
+            pos_hint: {"center_x":0.5,"center_y":0.92}
+
+        TextInput:
+            id: name
+            hint_text: "Candidate Name"
+            multiline: False
+            size_hint: 0.45,0.08
+            pos_hint: {"center_x":0.5,"center_y":0.78}
+
+        TextInput:
+            id: email
+            hint_text: "Candidate Email"
+            multiline: False
+            size_hint: 0.45,0.08
+            pos_hint: {"center_x":0.5,"center_y":0.67}
+
+        Button:
+            text: "Upload Resume"
+            size_hint: 0.35,0.10
+            pos_hint: {"center_x":0.5,"center_y":0.53}
+            on_release:
+                root.upload_resume()
+
+        Button:
+            text: "Start Interview"
+            size_hint: 0.35,0.10
+            pos_hint: {"center_x":0.5,"center_y":0.38}
+            on_release:
+                root.start_interview()
+
+        Button:
+            text: "Logout"
+            size_hint: 0.25,0.08
+            pos_hint: {"center_x":0.5,"center_y":0.18}
+            on_release:
+                app.root.current = "login"
+        
+
+        Button:
+        text:"Admin Dashboard"
+        size_hint:0.35,0.10
+        pos_hint:{"center_x":0.5,"center_y":0.35}
+        on_release:
+            app.root.current="admin"
+
+
+<InterviewScreen>:
+
+    FloatLayout:
+
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.95, 0.95, 1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+
+        # ---------------- CAMERA ----------------
+
+        CameraWidget:
+            id: candidate_camera
+
+            size_hint: 0.32, 0.32
+
+            pos_hint:
+                {"right": 0.97, "top": 0.92}
+
+
+        # ---------------- TITLE ----------------
+
+        Label:
+            text: "AI HR Interview"
+
+            font_size: 28
+
+            bold: True
+
+            color: 0, 0, 0, 1
+
+            size_hint: 0.60, 0.08
+
+            pos_hint:
+                {"x": 0.03, "top": 0.95}
+
+
+        # ---------------- QUESTION ----------------
+
+        Label:
+            text: root.question
+
+            color: 0, 0, 0, 1
+
+            font_size: 20
+
+            text_size: self.width, None
+
+            halign: "left"
+
+            valign: "middle"
+
+            size_hint: 0.58, 0.20
+
+            pos_hint:
+                {"x": 0.04, "top": 0.78}
+
+
+        # ---------------- TRANSCRIPT ----------------
+
+        Label:
+            text: root.transcript
+
+            color: 0.1, 0.1, 0.1, 1
+
+            font_size: 16
+
+            text_size: self.width, None
+
+            halign: "left"
+
+            valign: "top"
+
+            size_hint: 0.58, 0.18
+
+            pos_hint:
+                {"x": 0.04, "top": 0.53}
+
+
+        # ---------------- SCORE ----------------
+
+        Label:
+            text: root.score
+
+            color: 0, 0.4, 0, 1
+
+            font_size: 20
+
+            bold: True
+
+            size_hint: 0.58, 0.07
+
+            pos_hint:
+                {"x": 0.04, "top": 0.32}
+
+
+        # ---------------- FEEDBACK ----------------
+
+        Label:
+            text: root.feedback
+
+            color: 0.1, 0.1, 0.1, 1
+
+            font_size: 16
+
+            text_size: self.width, None
+
+            halign: "left"
+
+            valign: "top"
+
+            size_hint: 0.58, 0.12
+
+            pos_hint:
+                {"x": 0.04, "top": 0.25}
+
+
+        # ---------------- START RECORDING ----------------
+
+        Button:
+            text: "Start Recording"
+
+            size_hint: 0.18, 0.08
+
+            pos_hint:
+                {"x": 0.65, "y": 0.20}
+
+            on_release:
+                root.start_recording()
+
+
+        # ---------------- STOP RECORDING ----------------
+
+        Button:
+            text: "Stop Recording"
+
+            size_hint: 0.18, 0.08
+
+            pos_hint:
+                {"x": 0.82, "y": 0.20}
+
+            on_release:
+                root.stop_recording()
+
+
+        # ---------------- SUBMIT ANSWER ----------------
+
+        Button:
+            text: "Submit Answer"
+
+            size_hint: 0.18, 0.08
+
+            pos_hint:
+                {"x": 0.65, "y": 0.10}
+
+            on_release:
+                root.submit_answer()
+
+
+        # ---------------- NEXT QUESTION ----------------
+
+        Button:
+            text: "Next Question"
+
+            size_hint: 0.18, 0.08
+
+            pos_hint:
+                {"x": 0.82, "y": 0.10}
+
+            on_release:
+                root.next_question()
+
+
+        # ---------------- SUBMIT INTERVIEW ----------------
+
+        Button:
+            text: "Submit Interview"
+
+            size_hint: 0.30, 0.08
+
+            pos_hint:
+                {"center_x": 0.5, "y": 0.02}
+
+            on_release:
+                root.submit_interview()
+
+
+<ReportScreen>:
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: "Interview Report"
+            size_hint_y: None
+            height: 50
+            font_size: "26sp"
+            bold: True
+
+        ScrollView:
+
+            Label:
+                id: report_label
+                text: root.report_text
+                text_size: self.width, None
+                size_hint_y: None
+                height: self.texture_size[1]
+                valign: "top"
+                halign: "left"
+                padding: 15,15
+
+        Button:
+            text: "Exit"
+            size_hint_y: None
+            height: 50
+            on_release: app.stop()
+
+
+<AdminDashboardScreen>
+
+    ScrollView:
+
+        GridLayout:
+
+            cols:1
+            spacing:20
+            padding:30
+            size_hint_y:None
+            height:self.minimum_height
+
+            Label:
+                text:"Admin Dashboard"
+                font_size:30
+                bold:True
+                size_hint_y:None
+                height:60
+
+            Label:
+                text:"Total Candidates : " + root.total_candidates
+                size_hint_y:None
+                height:40
+
+            Label:
+                text:"Total Interviews : " + root.total_interviews
+                size_hint_y:None
+                height:40
+
+            Label:
+                text:"Average Score : " + root.average_score
+                size_hint_y:None
+                height:40
+
+            Label:
+                text:"Violations : " + root.total_violations
+                size_hint_y:None
+                height:40
+
+            Label:
+                text:"Recent Candidates"
+                bold:True
+                size_hint_y:None
+                height:40
+
+            Label:
+                text:root.recent_candidates
+                text_size:self.width,None
+                size_hint_y:None
+                height:self.texture_size[1]
+
+            Button:
+                text:"Refresh"
+                size_hint_y:None
+                height:50
+                on_release:
+                    root.load_dashboard()
+
+            Button:
+                text:"Back"
+                size_hint_y:None
+                height:50
+                on_release:
+                    app.root.current="dashboard"

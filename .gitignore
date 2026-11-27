@@ -1,0 +1,25 @@
+env/
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite
+uploads/
+logs/
+# Python cache
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Local database
+backend/database/*.db
+*.sqlite
+*.sqlite3
+
+# Interview recordings and uploaded files
+backend/uploads/
+
+# Logs and environment files
+logs/
+.env

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Candidate Interview Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI HR Interview Report</h1>
+
+    <div class="card">
+
+        <h2>Candidate Details</h2>
+
+        <p><strong>Name:</strong> {{ candidate.name }}</p>
+
+        <p><strong>Email:</strong> {{ candidate.email }}</p>
+
+        <p><strong>Interview Date:</strong> {{ candidate.interview_date }}</p>
+
+    </div>
+
+    <br>
+
+    <div class="card">
+
+        <h2>Interview Results</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Question</th>
+                    <th>Answer</th>
+                    <th>Score</th>
+                    <th>Feedback</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for interview in interviews %}
+
+                <tr>
+
+                    <td>{{ interview.question }}</td>
+
+                    <td>{{ interview.answer }}</td>
+
+                    <td>{{ interview.score }}/10</td>
+
+                    <td>{{ interview.feedback }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
